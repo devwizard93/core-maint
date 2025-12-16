@@ -21,11 +21,8 @@ public class CategoryController {
     // Crear nueva categoría
     @PostMapping
     public ResponseEntity<Category> createCategory(@RequestBody Category category) {
-        // Limpia espacios en blanco y normaliza el nombre
-        category.setName(category.getName().trim());
-
-        Category savedCategory = categoryService.createCategory(category);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedCategory);
+        categoryService.createCategory(category);
+        return ResponseEntity.status(HttpStatus.CREATED).body(category);
     }
 
 
@@ -43,7 +40,7 @@ public class CategoryController {
             response.setMessage("Categorías encontradas");
         }
 
-        return ResponseEntity.ok(response);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
     // Buscar una categoría por ID

@@ -2,6 +2,8 @@ package com.mycompany.coremaint.dto;
 
 public class ApiResponse<T> {
 
+
+        // T = Parametro generico
         private T data;
         private String message;
 

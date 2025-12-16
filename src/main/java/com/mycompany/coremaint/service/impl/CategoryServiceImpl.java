@@ -6,6 +6,8 @@ import com.mycompany.coremaint.model.Category;
 import com.mycompany.coremaint.repository.CategoryRepository;
 import com.mycompany.coremaint.service.CategoryService;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,6 +17,7 @@ import java.util.List;
 public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
+    private static final Logger logger = LoggerFactory.getLogger(CategoryServiceImpl.class);
 
     /**
      * Agrega una nueva categoría al repositorio.
@@ -24,7 +27,9 @@ public class CategoryServiceImpl implements CategoryService {
      */
     @Override
     public Category createCategory(Category category) {
+        // Limpia espacios en blanco, normaliza el nombre y lo crea en minuscula
         String normalized = category.getName().trim().toLowerCase();
+        logger.info("normalizando nombre: {}", category.getName());
 
         if (categoryRepository.existsByNameIgnoreCase(normalized)) {
             throw new DuplicateNameException("La categoría '" + category.getName() + "' ya existe.");
